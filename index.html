@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة دراسة الأنشطة التجارية</title>
+<style>
+/* =========================================================================
+   1. نظام التصميم الداكن التنفيذي (100% محلي دون أي خطوط أو مكتبات خارجية)
+   ========================================================================= */
+:root {
+  --bg: #0b1220;
+  --c: #121b2e;
+  --c-deep: #0c1628;
+  --t: #e6edf7;
+  --m: #8a9bb8;
+  --p: #22d3ee;
+  --a: #fbbf24;
+  --g: #34d399;
+  --v: #a78bfa;
+  --l: #22314d;
+  --d: #b83a3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: radial-gradient(900px 500px at 85% -10%, #16315a66, transparent), var(--bg);
+  color: var(--t);
+  display: flex;
+  min-height: 100vh;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* الشريط الجانبي الثابت */
+nav {
+  width: 255px;
+  background: #0d1526;
+  border-left: 1px solid var(--l);
+  color: #fff;
+  padding: 24px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+nav h1 {
+  font-size: 16px;
+  margin: 0 6px 18px;
+  line-height: 1.65;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+nav h1 small {
+  color: var(--m);
+  font-weight: normal;
+  font-size: 12px;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: right;
+  background: none;
+  border: 0;
+  color: #9db0cf;
+  padding: 13px 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 6px;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
+nav button:hover {
+  background: #ffffff0d;
+  color: #fff;
+}
+
+nav button.on {
+  background: linear-gradient(90deg, #22d3ee26, #22d3ee08);
+  color: var(--p);
+  box-shadow: inset -3px 0 var(--p);
+  font-weight: 700;
+}
+
+/* المحتوى الرئيسي */
+main {
+  flex: 1;
+  padding: 32px 38px;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+h2 {
+  margin: 0 0 16px;
+  color: var(--p);
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+/* بطاقة الهيرو في لوحة التحكم */
+.hero {
+  background: linear-gradient(120deg, #0e2a4a, #12395f 60%, #0e7490);
+  border: 1px solid #1e4b73;
+  color: #fff;
+  border-radius: 20px;
+  padding: 26px 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 28px rgba(15, 39, 66, 0.25);
+}
+
+.hero h2 {
+  color: #fff;
+  margin: 0 0 6px;
+}
+
+.hero p {
+  margin: 0;
+  color: #cfe0f3;
+  font-size: 14px;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #34d3991f;
+  color: var(--g);
+  border: 1px solid #34d39933;
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-size: 12px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* الشبكة والبطاقات */
+.g {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.k {
+  position: relative;
+  overflow: hidden;
+  background: var(--c);
+  border: 1px solid var(--l);
+  border-radius: 16px;
+  padding: 22px;
+  display: grid;
+  gap: 6px;
+  box-shadow: 0 10px 30px #0006;
+}
+
+.k:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--p), var(--v));
+}
+
+.k .ic {
+  font-style: normal;
+  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #22d3ee1f;
+}
+
+.k b {
+  font-size: 38px;
+  font-weight: 800;
+  color: #fff;
+  display: block;
+  line-height: 1.2;
+}
+
+.k span {
+  color: var(--m);
+  font-size: 13px;
+}
+
+.cd, .q, table {
+  background: var(--c);
+  border: 1px solid var(--l);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px #0006;
+}
+
+.cd {
+  padding: 18px 20px;
+}
+
+.cd h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #fff;
+}
+
+/* المخطط الدائري (Donut Chart) */
+.dn {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  grid-column: span 2;
+}
+
+.ring {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ring:before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  background: var(--c);
+  border-radius: 50%;
+}
+
+.ring b {
+  position: relative;
+  font-size: 28px;
+  color: #fff;
+}
+
+.lg {
+  font-size: 13px;
+  color: var(--m);
+  line-height: 2.15;
+}
+
+.lg i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+
+/* أشرطة الرسم البياني الأفقي */
+.br {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0;
+  font-size: 13px;
+}
+
+.br span {
+  flex: 0 0 46%;
+}
+
+.br i {
+  display: block;
+  height: 12px;
+  background: linear-gradient(90deg, var(--p), var(--v));
+  border-radius: 5px;
+  min-width: 4px;
+}
+
+.cd .br:first-of-type i {
+  background: linear-gradient(90deg, var(--a), #f97316);
+}
+
+.br em {
+  font-style: normal;
+  color: var(--m);
+  font-weight: 700;
+}
+
+/* صندوق النصائح والإرشاد العام للمرحلة */
+.tip {
+  background: #2a2410;
+  border: 1px solid #5b4a15;
+  color: #f5dd9a;
+  border-right: 4px solid var(--a);
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.edit-banner {
+  background: #0e2a4a;
+  border: 1px solid #22d3ee55;
+  color: #cffafe;
+  border-right: 4px solid var(--p);
+  border-radius: 12px;
+  padding: 11px 16px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ترويسة المرحلة وشريط التنقل القابل للنقر */
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.stage-top h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stage-badge {
+  font-size: 12px;
+  font-weight: 700;
+  background: #22d3ee1a;
+  color: var(--p);
+  border: 1px solid #22d3ee44;
+  padding: 4px 11px;
+  border-radius: 20px;
+}
+
+.act-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: #1a2740;
+  color: var(--t);
+  border: 1px solid var(--l);
+}
+
+.guide-toggle {
+  background: #16233b;
+  color: #f5dd9a;
+  border: 1px solid #5b4a15;
+  padding: 9px 15px;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.16s;
+}
+
+.guide-toggle:hover {
+  background: #1f3152;
+  border-color: var(--a);
+}
+
+.guide-toggle.off {
+  color: var(--m);
+  border-color: var(--l);
+}
+
+/* شريط التقدم وأزرار القفز بين المراحل العشر */
+.pb {
+  height: 10px;
+  background: #1a2740;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.pb i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--p), var(--v));
+  border-radius: 6px;
+  transition: width 0.25s ease;
+}
+
+.stage-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  scrollbar-width: thin;
+}
+
+.stage-pill {
+  background: #0d1526;
+  color: var(--m);
+  border: 1px solid var(--l);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: 0.15s;
+}
+
+.stage-pill:hover {
+  border-color: var(--p);
+  color: #fff;
+}
+
+.stage-pill.cur {
+  background: linear-gradient(135deg, #0891b2, var(--p));
+  color: #04202a;
+  border-color: var(--p);
+  font-weight: 700;
+}
+
+.stage-pill.done {
+  border-color: #34d39955;
+  color: var(--g);
+  background: #34d39912;
+}
+
+/* بطاقات الأسئلة + صندوق إرشاد المقابِل المدمج */
+.q {
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  transition: border-color 0.2s;
+}
+
+.q-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.q-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.q-num {
+  display: inline-block;
+  background: #22d3ee1f;
+  color: var(--p);
+  border: 1px solid #22d3ee44;
+  border-radius: 8px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.q p.q-text {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: #fff;
+  line-height: 1.55;
+}
+
+.q-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.q-type {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 16px;
+  background: #1a2740;
+  color: var(--m);
+  border: 1px solid var(--l);
+}
+
+.q-limit {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 16px;
+  background: #fbbf241a;
+  color: var(--a);
+  border: 1px solid #fbbf2444;
+}
+
+.q-limit.full {
+  background: #34d3991f;
+  color: var(--g);
+  border-color: #34d39955;
+}
+
+/* صندوق إرشاد المقابِل تحت كل سؤال */
+.q-guide {
+  background: var(--c-deep);
+  border: 1px solid #1e3150;
+  border-right: 3px solid var(--p);
+  border-radius: 11px;
+  padding: 11px 14px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.q-guide.hide {
+  display: none;
+}
+
+.q-guide-row {
+  margin: 0;
+  color: #c9d6ea;
+}
+
+.q-guide-row + .q-guide-row {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #22314d;
+}
+
+.q-guide-lbl {
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.q-guide-lbl.goal {
+  color: var(--p);
+}
+
+.q-guide-lbl.ask {
+  color: var(--a);
+}
+
+/* خيارات الإجابة (Pills) */
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.o {
+  display: inline-block;
+  margin: 0;
+}
+
+.o input {
+  display: none;
+}
+
+.o span {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid var(--l);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  background: #0d1526;
+  color: #c9d6ea;
+  transition: 0.15s;
+  user-select: none;
+}
+
+.o span:hover {
+  border-color: var(--a);
+  color: #fff;
+}
+
+.o input:checked + span {
+  background: linear-gradient(135deg, #0891b2, var(--p));
+  color: #04202a;
+  border-color: var(--p);
+  font-weight: 700;
+  box-shadow: 0 0 14px #22d3ee44;
+}
+
+input[type=text], textarea, select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--l);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  background: #0d1526;
+  color: var(--t);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input[type=text]:focus, textarea:focus, select:focus {
+  border-color: var(--p);
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+/* اهتزاز خفيف عند تجاوز الحد الأقصى للاختيارات */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.shake {
+  animation: shake 0.34s ease;
+  border-color: var(--a) !important;
+}
+
+/* الأزرار */
+.actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.bt {
+  background: linear-gradient(135deg, #0891b2, var(--p));
+  color: #04202a;
+  font-weight: 700;
+  border: 0;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  margin-left: 8px;
+  box-shadow: 0 6px 14px rgba(8, 145, 178, 0.25);
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.bt:hover {
+  transform: translateY(-1px);
+}
+
+.bt.s {
+  background: #1a2740;
+  color: var(--t);
+  box-shadow: none;
+  border: 1px solid var(--l);
+}
+
+.bt.s:hover {
+  background: #233454;
+}
+
+.bt.d {
+  background: var(--d);
+  color: #fff;
+  box-shadow: none;
+}
+
+.bt.sm {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 9px;
+  margin-left: 4px;
+}
+
+/* الجدول */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  font-size: 14px;
+  min-width: 620px;
+}
+
+th, td {
+  padding: 12px 13px;
+  text-align: right;
+  border-bottom: 1px solid var(--l);
+}
+
+th {
+  background: #16233b;
+  color: #9db0cf;
+  font-weight: 700;
+}
+
+tr:hover td {
+  background: #22d3ee0d;
+}
+
+.act-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #0d1526;
+  border: 1px solid var(--l);
+}
+
+.nt {
+  color: var(--m);
+  text-align: center;
+  padding: 34px 20px;
+}
+
+.r {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.r > * {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* تقرير عرض المقابلة المنظم */
+.rep-stage {
+  margin-bottom: 18px;
+}
+
+.rep-stage-h {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--p);
+  background: #16233b;
+  border-right: 4px solid var(--p);
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.rep-item {
+  background: var(--c);
+  border: 1px solid var(--l);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+.rep-q {
+  font-size: 13px;
+  color: var(--m);
+  margin-bottom: 4px;
+}
+
+.rep-a {
+  font-size: 14.5px;
+  color: #fff;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+/* إشعار منبثق بديل عن alert() */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #16233b;
+  color: var(--p);
+  border: 1px solid #22d3ee66;
+  padding: 11px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: none;
+  max-width: 92vw;
+  text-align: center;
+}
+
+/* التجاوب مع الجوال والتابلت */
+@media (max-width: 900px) {
+  .dn {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    flex-direction: column;
+  }
+  nav {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-left: 0;
+    border-bottom: 1px solid var(--l);
+    padding: 16px 12px;
+  }
+  nav h1 {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+  nav .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  nav button {
+    width: auto;
+    flex: 1 1 44%;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin-bottom: 0;
+  }
+  main {
+    padding: 20px 14px 36px;
+  }
+  .dn {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .q {
+    padding: 16px;
+  }
+}
+
+/* تنسيق الطباعة الاحترافي لتقرير المقابلة */
+@media print {
+  nav, #toast, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    display: block !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  h2, .rep-stage-h {
+    color: #0f2742 !important;
+    background: #eef3f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cd, .rep-item {
+    background: #fff !important;
+    color: #111 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .rep-q {
+    color: #475569 !important;
+  }
+  .rep-a {
+    color: #000 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>📊 دراسة احتياجات الأنشطة التجارية<br><small>غزة · يعمل دون إنترنت</small></h1>
+  <div class="nav-links">
+    <button data-v="dash">📊 لوحة التحكم</button>
+    <button data-v="new">🎙️ مقابلة جديدة</button>
+    <button data-v="list">🗂️ المقابلات</button>
+    <button data-v="data">📤 التصدير والنسخ</button>
+    <button data-v="help">🧭 دليل الاستخدام</button>
+  </div>
+</nav>
+
+<main id="m"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// =========================================================================
+// 1. الأنشطة الأربعة، الألوان، والأيقونات (متوافقة 100% مع النسخ الاحتياطية)
+// =========================================================================
+const AC = { v: "بسطة خضار", s: "سوبرماركت", r: "مطعم", c: "كافيه" };
+const CL = ["#22d3ee", "#fbbf24", "#34d399", "#a78bfa"];
+const IC = { v: "🥬", s: "🛒", r: "🍽️", c: "☕" };
+const AC_COLOR = { v: "#22d3ee", s: "#fbbf24", r: "#34d399", c: "#a78bfa" };
+
+// =========================================================================
+// 2. بنك الأسئلة الكامل (10 مراحل · جميع المعرّفات الأصلية · هدف وصياغة لكل سؤال)
+// =========================================================================
+const ST = [
+  {
+    t: "1 · التعريف بالنشاط",
+    short: "التعريف",
+    tip: "ابدأ بالتعريف بنفسك وأكد أنك لا تبيع شيئًا وأن الكلام لغرض الدراسة فقط. لا تسأل عن أرقام مالية دقيقة.",
+    q: [
+      {
+        id: "a1", type: "s",
+        text: "منذ متى والنشاط مفتوح وشغّال فعليًا في السوق؟",
+        opts: "أقل من 6 أشهر|6 أشهر – سنة|1–3 سنوات|أكثر من 3 سنوات",
+        goal: "معرفة مدى استقرار المشروع وخبرته؛ فالمشاريع الجديدة تعاني من التأسيس بينما القديمة لديها روتين راسخ.",
+        ask: "يعطيك العافية، ما شاء الله المحل شغال.. تقريباً من متى فاتحين هون؟"
+      },
+      {
+        id: "a2", type: "s",
+        text: "كم عدد الأشخاص الذين يعملون يوميًا داخل النشاط (شامل صاحب المحل)؟",
+        opts: "شخص واحد|2–3|4–5|6–10|أكثر من 10",
+        goal: "تحديد حجم الفريق لمعرفة هل النظام يحتاج حساب مستخدم واحد أم عدة صلاحيات للعمال والكاشير.",
+        ask: "كم شخص بتشتغلوا بالمكان عادةً معك خلال اليوم؟"
+      },
+      {
+        id: "a3", type: "s",
+        text: "ما الدور الفعلي للشخص الذي نُجري معه المقابلة داخل المحل؟",
+        opts: "المالك|مدير النشاط|مسؤول مبيعات|مسؤول مخزون|محاسب|موظف|يشارك في أكثر من مسؤولية",
+        goal: "فهم زاوية نظر المشارك؛ فالمالك يهتم بالربح والرقابة بينما الموظف يهتم بسرعة التسجيل وقت الضغط.",
+        ask: "حضرتك صاحب المحل وبتشرف على كل شي، ولا ماسك جزء معين زي الكاشير أو المشتريات؟"
+      },
+      {
+        id: "a4", type: "s",
+        text: "هل يعمل النشاط من مكان واحد ثابت أم له أكثر من فرع أو نقطة بيع؟",
+        opts: "موقع واحد|أكثر من موقع|ليس له موقع ثابت",
+        goal: "معرفة هل يحتاج النظام لمزامنة بين فروع أم يكفي جهاز واحد محلي.",
+        ask: "الشغل بس بهالمكان، ولا إلكم فرع تاني أو نقطة بيع تانية؟"
+      },
+      {
+        id: "a5", type: "s",
+        text: "كيف نظام دوام المحل وسير العمل خلال اليوم؟",
+        opts: "مستمر طوال اليوم|على فترات أو ورديات|حسب الطلب|وفق مواعيد محددة",
+        goal: "اكتشاف الحاجة لميزة تسليم الورديات (صباحي/مسائي) وجرد الصندوق بين الموظفين.",
+        ask: "بتشتغلوا شفت واحد متواصل، ولا في وردية صباحي ووردية مسائي بتسلم بعض؟"
+      }
+    ]
+  },
+  {
+    t: "2 · طريقة الإدارة الحالية",
+    short: "الإدارة الحالية",
+    tip: "الهدف معرفة الأدوات الحالية وأين تُحفظ المعلومات اليوم. اترك المشارك يشرح بطريقته ثم اختر الأقرب.",
+    q: [
+      {
+        id: "b1", type: "m",
+        text: "بأي أدوات تدير حسابات وشغل المحل اليومي حاليًا؟",
+        opts: "دفتر ورقي|أوراق وفواتير منفصلة|Excel أو Google Sheets|برنامج إدارة أو محاسبة|تطبيقات الهاتف|الاعتماد على الذاكرة",
+        goal: "اكتشاف المنافس الحقيقي لنظامنا (غالباً الدفتر والورق) ومعرفة مدى تقبلهم للتقنية.",
+        ask: "اليوم شغلكم وحساباتكم اليومية على دفتر وفواتير، ولا بتستخدموا جوال أو برنامج؟"
+      },
+      {
+        id: "b2", type: "m",
+        text: "ما العمليات اليومية التي تحرص فعليًا على تسجيلها بانتظام؟",
+        opts: "المبيعات|المشتريات|المصروفات|المخزون|الديون المستحقة له|الديون المستحقة عليه|الأرباح|المرتجعات|التلف أو الفقد|لا يسجل شيئًا بانتظام",
+        goal: "معرفة ما الذي يهتم به صاحب المحل فعلاً وما الذي يهمله (مثل التلف أو المصاريف الصغيرة).",
+        ask: "شو أكثر أشياء بتحرص تكتبها وما بتعدي اليوم إلا وهي مسجلة عندك؟"
+      },
+      {
+        id: "b3", type: "s",
+        text: "هل هناك طريقة واضحة وموحدة يتبعها الجميع في تسجيل الشغل؟",
+        opts: "نعم، واضحة ومتفق عليها|موجودة لكنها غير منتظمة|كل شخص يسجل بطريقته|لا توجد طريقة",
+        goal: "قياس حجم الفوضى الإدارية؛ فاختلاف طرق التسجيل بين العمال هو أكبر سبب لضياع البيانات.",
+        ask: "لو غبت يوم عن المحل، الشباب بيسجلوا الشغل بنفس طريقتك بالضبط ولا كل واحد بيكتب ع كيفه؟"
+      },
+      {
+        id: "b4", type: "s",
+        text: "هل تعتمد حاليًا على أي برنامج أو تطبيق إلكتروني لإدارة النشاط؟",
+        opts: "نعم، برنامج متكامل|نعم، برنامج بسيط أو تطبيق|يستخدم Excel أو جداول|لا يستخدم أي برنامج",
+        goal: "تمييز من جرب التقنية سابقاً عمّن سيستخدم برنامجاً لأول مرة.",
+        ask: "في أي برنامج أو تطبيق نازل عندك ع الجوال أو اللابتوب بتستخدمه لشغل المحل؟"
+      },
+      {
+        id: "b5", type: "t",
+        text: "إذا كان هناك برنامج مستخدم: ما اسمه؟ وما أكثر شيء يعجبك فيه أو يضايقك منه؟",
+        placeholder: "اكتب اسم البرنامج أو الأداة، وما يعجبه أو يزعجه فيه (اتركه فارغًا إن لم يستخدم برنامجًا)...",
+        goal: "استخراج نقاط ضعف البرامج المنافسة وميزاتها المحبوبة لتجنب أخطائها.",
+        ask: "لو بتستخدم برنامج أو إكسل، شو اسمه؟ وشو أكتر شغلة مريحاك فيه، وشو اللي بتحس إنه ناقصه أو غلبك؟"
+      },
+      {
+        id: "b6", type: "m",
+        text: "أين تُحفظ دفاتر وفواتير وبيانات المحل حاليًا؟",
+        opts: "دفتر|الهاتف|الكمبيوتر|برنامج خاص|ملفات أو أوراق منفصلة|لدى شخص آخر",
+        goal: "معرفة مدى تشتت البيانات وخطورة ضياعها أو تلفها.",
+        ask: "دفاترك وفواتيرك وين بتحفظها عادةً؟ كلها بمكان واحد ولا شي ع الجوال وشي بالدرج؟"
+      },
+      {
+        id: "b7", type: "s",
+        text: "من المسؤول الفعلي عن تسجيل الحسابات ومتابعة العمليات يوميًا؟",
+        opts: "هو وحده|موظف مختص|عدة موظفين|المحاسب|المالك مع الموظفين|لا يوجد شخص محدد",
+        goal: "تحديد المستخدم النهائي الفعلي لواجهة البرنامج (هل هو المالك نفسه أم كاشير/موظف).",
+        ask: "مين اللي ماسك التسجيل والحسابات بإيده؟ أنت لحالك ولا الكاشير والشباب بيسجلوا معك؟"
+      }
+    ]
+  },
+  {
+    t: "3 · دورة العمل اليومية",
+    short: "دورة العمل",
+    tip: "اطلب منه أن يصف لك يومًا عاديًا من لحظة فتح المحل حتى إغلاقه. هذه أهم مرحلة لتصميم شاشات النظام.",
+    q: [
+      {
+        id: "c1", type: "m",
+        text: "عند فتح المحل صباحًا، ما أول خطوة تقوم بها قبل بدء البيع؟",
+        opts: "يراجع النقدية|يراجع المخزون|يراجع الطلبات|يراجع حسابات العملاء|يراجع حسابات الموردين|يبدأ مباشرة دون مراجعة",
+        goal: "تحديد ماذا يجب أن يظهر في الشاشة الرئيسية للنظام فور فتحه صباحاً.",
+        ask: "لما تفتح المحل الصبح قبل ما ييجي أول زبون، شو أول شي بتشيّك عليه؟ الدرج ولا البضاعة ولا بتبلّش ع طول؟"
+      },
+      {
+        id: "c2", type: "s",
+        text: "أثناء الضغط وزحمة الزبائن، هل تضطر لتأجيل تسجيل بعض العمليات لوقت لاحق؟",
+        opts: "دائمًا|غالبًا|أحيانًا|نادرًا|لا",
+        goal: "قياس سرعة الإدخال المطلوبة في النظام؛ التأجيل يعني أن الطريقة الحالية بطيئة وقت الضغط.",
+        ask: "وقت الزحمة والضغط، بتلحق تسجل كل شي بوقته ولا بتقول بكتبهم بعدين لما يهدى الشغل؟"
+      },
+      {
+        id: "c3", type: "m",
+        text: "ما العمليات التي تنساها أو تتأخر في تسجيلها غالبًا بسبب الانشغال؟",
+        opts: "المبيعات|المصروفات|المشتريات|الديون|المرتجعات|التلف أو الفقد|المدفوعات|الطلبات|لا يواجه المشكلة",
+        goal: "كشف أكثر نقاط التسرب المالي الناتجة عن النسيان (مثل المصروفات اليومية أو الديون الصغيرة).",
+        ask: "بصراحة وقت الضغط، شو أكتر شغلة بتنساها أو بتروح من بالك وما بتنسجل؟ مصاريف صغيرة، دين، ولا شي تاني؟"
+      },
+      {
+        id: "c4", type: "s",
+        text: "هل تقوم بإغلاق وجرد الحسابات في نهاية كل يوم عمل؟",
+        opts: "نعم، يوميًا|أحيانًا|عند الحاجة|لا",
+        goal: "معرفة هل ميزة (تقفيل اليوم / إغلاق الوردية) عادة يومية أم يحتاجها بشكل مبسط.",
+        ask: "آخر الليل لما تسكّر المحل، بتقعد تسكر حساب اليوم وتجرد الدرج يومياً ولا بس لما تفضى؟"
+      },
+      {
+        id: "c5", type: "s",
+        text: "كم دقيقة يستغرق منك عادةً حساب ومراجعة إغلاق اليوم؟",
+        opts: "أقل من 5 دقائق|من 5 إلى 15 دقيقة|من 15 إلى 30 دقيقة|من 30 إلى 60 دقيقة|أكثر من ساعة|لا يغلق يوميًا",
+        goal: "قياس الوقت الضائع يومياً لإثبات قيمة النظام لاحقاً (توفير نصف ساعة يومياً).",
+        ask: "تقفيل الحسابات آخر النهار كم بياخد منك وقت تقريباً؟ خمس دقايق ولا بيوصل نص ساعة وساعة؟"
+      },
+      {
+        id: "c6", type: "s",
+        text: "هل تحتاج لمراجعة أرقام أو ملاحظات اليوم السابق قبل بدء اليوم الجديد؟",
+        opts: "دائمًا|أحيانًا|نادرًا|لا",
+        goal: "معرفة أهمية عرض ملخص الأمس والرصيد المرحّل تلقائياً في بداية اليوم.",
+        ask: "الصبح بتحتاج ترجع لدفتر مبارح تشوف شو ضل عليك أو شو كان بالدرج؟"
+      },
+      {
+        id: "c7", type: "m",
+        text: "ما أهم معلومة تحتاج أن تكون واضحة أمامك في بداية كل يوم عمل؟",
+        opts: "النقدية المتوفرة|المنتجات المتوفرة|المنتجات الناقصة|الطلبات غير المنفذة|الديون أو الالتزامات|المصروفات السابقة|نتائج اليوم السابق",
+        goal: "تصميم بطاقات الملخص السريع (Dashboard Widgets) داخل نظام الإدارة المستقبلي.",
+        ask: "لو في ورقة جاهزة ع الطاولة أول ما تفتح الصبح، شو أكتر معلومة بتحب تشوفها قدامك فوراً؟"
+      },
+      {
+        id: "c8", type: "s",
+        text: "كيف تقوم بتسجيل عمليات البيع فعليًا خلال اليوم؟",
+        opts: "كل عملية بشكل منفصل|في نهاية اليوم|بعض العمليات فقط|لا يسجل بانتظام",
+        goal: "فهم هل يحتاج شاشة كاشير سريعة لكل فاتورة أم إدخال مبيعات إجمالي آخر اليوم.",
+        ask: "كل بيعة بتبيعها بتسجلها لحالها بوقتها، ولا بتستنى آخر اليوم وبتعد اللي بالدرج وخلاص؟"
+      },
+      {
+        id: "c9", type: "m",
+        text: "عندما تراجع شغلك في نهاية اليوم، ما البنود التي تدقق عليها؟",
+        opts: "إجمالي المبيعات|النقدية المتوفرة|المصروفات|المشتريات|الديون|المخزون|الأرباح أو النتائج|الطلبات المتبقية|لا مراجعة محددة",
+        goal: "تحديد محتوى (تقرير نهاية اليوم) الذي يجب أن يولده التطبيق بضغطة زر.",
+        ask: "آخر اليوم لما تمسك الدفتر وتراجع، شو الأشياء اللي بتهمك تحسبها وتتأكد منها؟"
+      },
+      {
+        id: "c10", type: "s",
+        text: "كيف تتأكد آخر اليوم أن النقود في الدرج مطابقة فعلاً لما بعته وصرفته؟",
+        opts: "مراجعة سجل العمليات|حساب يدوي|من خلال البرنامج|عد النقدية فقط|لا يطابق",
+        goal: "اكتشاف مشكلة العجز والفائض في الصندوق وكيفية كشف الأخطاء.",
+        ask: "كيف بتعرف آخر الليل إن الفلوس اللي بالدرج والتطبيق مطابقة للشغل وما في عجز أو شي ناقص؟"
+      }
+    ]
+  },
+  {
+    t: "4 · المشاكل والتحديات الحقيقية",
+    short: "المشاكل",
+    tip: "لا تقترح المشاكل عليه. اسأله «احكيلي عن آخر موقف صار معك» وسجّل كلامه الحرفي في خانة القصة.",
+    q: [
+      {
+        id: "d1", type: "m", max: 5,
+        text: "ما أكثر الصعوبات التي تتعبك فعليًا في إدارة المحل اليوم؟",
+        opts: "صعوبة متابعة المبيعات|معرفة الإيرادات اليومية|معرفة الأرباح الفعلية|متابعة المصروفات|متابعة المخزون|متابعة المشتريات|متابعة الديون|متابعة العملاء|متابعة الموردين|كثرة الأخطاء في التسجيل|ضياع المعلومات|ضياع الوقت في الحسابات|عدم وجود مشكلة واضحة",
+        goal: "حصر أكبر نقاط الألم المتكررة عبر السوق لتحديد الوظيفة الأساسية للنسخة الأولى (MVP).",
+        ask: "كصاحب مصلحة عايش السوق، شو أكتر أشياء بتعملك وجع راس أو بتغلبك بإدارة الشغل هالأيام؟"
+      },
+      {
+        id: "d2", type: "t",
+        text: "★ المشكلة رقم 1: احكِ لنا آخر موقف حقيقي حدثت فيه هذه المشكلة وكيف تصرفت؟",
+        placeholder: "سجّل كلام المشارك الحرفي وتفاصيل آخر موقف حدث معه...",
+        goal: "الحصول على قصة واقعية ملموسة بدلاً من الكلام النظري؛ القصص تكشف تفاصيل لا تظهر في الاختيارات.",
+        ask: "من بين اللي ذكرته، شو أكتر شغلة بتتعبك؟ احكيلي عن آخر مرة صارت معك بالأسبوع الماضي، شو صار بالضبط وكيف مشّيتها؟"
+      },
+      {
+        id: "d3", type: "s",
+        text: "بأي وتيرة تتكرر هذه المشكلة الرئيسية معك؟",
+        opts: "يوميًا|عدة مرات أسبوعيًا|مرة أسبوعيًا|عدة مرات شهريًا|نادرًا",
+        goal: "التفريق بين مشكلة يومية مُلحّة يدفع لحلها ومشكلة نادرة لا تشكل أولوية.",
+        ask: "هالقصة بتتكرر معك تقريباً كل يوم، ولا مرة بالأسبوع أو كل فترة؟"
+      },
+      {
+        id: "d4", type: "m",
+        text: "كيف تؤثر هذه المشكلة فعليًا على شغلك أو جيبك أو وقتك؟",
+        opts: "خسارة مالية مباشرة|ضياع الوقت|أخطاء في الحسابات|مشاكل مع العملاء|مشاكل مع الموردين|تؤثر على اتخاذ القرارات|ضغط في العمل|تأثيرها محدود",
+        goal: "قياس شدة الضرر (مالي/زمني/تشغيلي) لتقييم مدى جدية الحاجة للحل.",
+        ask: "لما تصير هالمشكلة، شو أكتر ضرر بتسببه إلك؟ بتخسرك فلوس ولا بتضيع وقتك ولا بتعملك إحراج مع الزباين والتجار؟"
+      },
+      {
+        id: "d5", type: "s",
+        text: "هل واجهت هذه المشكلة فعليًا خلال آخر 30 يومًا؟",
+        opts: "نعم|لا|لا يتذكر",
+        goal: "التحقق من أن المشكلة حقيقية وحاضرة الآن وليست افتراضية أو قديمة.",
+        ask: "خلال الشهر اللي فات بس، صارت معك هالمشكلة فعلياً؟"
+      },
+      {
+        id: "d6", type: "s",
+        text: "كيف تحاول ترقيع هذه المشكلة أو التعامل معها حاليًا؟",
+        opts: "الحساب يدويًا|دفتر|Excel|برنامج|يعتمد على موظف|الذاكرة|يتجاهلها",
+        goal: "فهم الحل البديل الحالي (Workaround) لنبني حلاً أسهل وأسرع منه بوضوح.",
+        ask: "حالياً كيف بتمشّي أمورك معها عشان ما توقف الشغل؟"
+      }
+    ]
+  },
+  {
+    t: "5 · المخزون والخدمات (أسئلة مخصصة حسب النشاط)",
+    short: "المخزون والخدمات",
+    tip: "تظهر هنا الأسئلة الخاصة بطبيعة نشاط المشارك فقط (خضار، سوبرماركت، أو مطعم/كافيه) ليشعر أنك تفهم مهنته.",
+    q: [
+      // بسطة خضار (v)
+      {
+        id: "e1", type: "t", act: "v",
+        text: "مع تقلب أسعار السوق اليومي، كيف تحسب تكلفة الصنف وتحدد سعر البيع لتربح؟",
+        placeholder: "اشرح طريقته في حساب التكلفة وهامش الربح مع تغير أسعار السوق...",
+        goal: "فهم آلية التسعير الديناميكي وتقلب أسعار المعابر والسوق لتجار الخضار.",
+        ask: "أنت عارف أسعار الخضرة كل يوم بسعر؛ لما تشتري الصبح بسعر جديد، كيف بتحسب تكلفتها وتحدد سعر البيع عشان ما تخسر؟"
+      },
+      {
+        id: "e2", type: "s", act: "v",
+        text: "ما حجم البضاعة التي تتلف أو تخرب منك عادةً قبل بيعها؟",
+        opts: "قليل|متوسط|كثير|لا يعرف",
+        goal: "تقدير حجم الهدر في الخضار وهل يحتاج نظام تتبع يومي للتالف.",
+        ask: "موضوع التالف والخربان بالخضرة، بتحسه قليل وبسيط ولا بياكل نسبة منيحة من الشغل؟"
+      },
+      {
+        id: "e3", type: "t", act: "v",
+        text: "ماذا تفعل بالبضاعة المتبقية آخر النهار؟ وكيف تحسب التالف في حساباتك؟",
+        placeholder: "كيف يتصرف بالمتبقي وهل يسجل خسارة التالف...",
+        goal: "فهم دورة المخزون المرحّل لليوم التالي وكيفية تسوية خسارة التالف.",
+        ask: "اللي بيزيد معك آخر النهار شو بتعمل فيه؟ واللي بيخرب بتسجله خسارة ولا بتطرحه بالنظر؟"
+      },
+      {
+        id: "e5", type: "s", act: "v",
+        text: "ما الوحدة الأساسية التي تبيع بها أغلب أصنافك للزبائن؟",
+        opts: "بالكيلو|بالحبة|بالربطة|أكثر من طريقة",
+        goal: "تحديد وحدات القياس والكسور العشرية (مثل 1.5 كيلو) في شاشة البيع.",
+        ask: "أغلب بيعك بالوزن والكيلو، ولا بالحبة والربطة، ولا خليط بينهم؟"
+      },
+      {
+        id: "e6", type: "s", act: "v",
+        text: "هل تبيع للزبائن بالدين (على الحساب)؟",
+        opts: "نعم، بشكل متكرر|أحيانًا|نادرًا|لا",
+        goal: "معرفة مدى ضرورة دفتر الديون السريع لبسطات الخضار.",
+        ask: "بتشتغل بالدين وعلى الحساب مع زباين المنطقة ولا شغلك كله كاش؟"
+      },
+      {
+        id: "e7", type: "t", act: "v",
+        text: "ما تأثير انقطاع الكهرباء أو ارتفاع الحرارة على بضاعتك وطريقة شرائك اليومي؟",
+        placeholder: "تأثير الجو وانقطاع الكهرباء على كمية الشراء والتلف...",
+        goal: "فهم القيود البيئية في غزة التي تحكم كميات الشراء اليومي وعدم التخزين.",
+        ask: "مع الشوب وانقطاع الكهرباء، كيف بتدبر حالك مع البضاعة عشان ما تخرب؟ بتشتري يوم بيوم بس؟"
+      },
+      // سوبرماركت (s)
+      {
+        id: "f1", type: "s", act: "s",
+        text: "كيف تتابع الكميات المتبقية على الرفوف وفي المخزن حاليًا؟",
+        opts: "الجرد اليدوي|دفتر|برنامج|Excel|الملاحظة|لا يتابع بانتظام",
+        goal: "معرفة هل يوجد تتبع فعلي للمخزون أم اعتماد على النظر فقط.",
+        ask: "كيف بتعرف شو ضايل عندك بضاعة بالرفوف والمخزن وشو قرب يخلص؟ بالنظر ولا بجرد ودفتر؟"
+      },
+      {
+        id: "f2", type: "m", act: "s",
+        text: "ما أبرز المشاكل التي تواجهك في البضاعة والمخزون؟",
+        opts: "نفاد المنتجات دون انتباه|شراء كميات أكثر من الحاجة|اختلاف الجرد عن السجلات|التلف أو انتهاء الصلاحية|فقدان المنتجات|تغير الأسعار|لا توجد مشكلة",
+        goal: "تحديد أهم تنبيهات المخزون المطلوبة (تنبيه نقص، تنبيه صلاحية، تحديث أسعار).",
+        ask: "شو أكتر شي بيغلبك بموضوع البضاعة؟ أصناف بتخلص فجأة، ولا انتهاء صلاحية، ولا تغيّر الأسعار؟"
+      },
+      {
+        id: "f3", type: "s", act: "s",
+        text: "هل تتغير أسعار شراء البضاعة من التجار والموردين باستمرار؟",
+        opts: "نعم، بشكل متكرر|أحيانًا|نادرًا|لا",
+        goal: "تقييم الحاجة لميزة تعديل أسعار البيع والشراء بسرعة ومرونة مع تغيّر السوق.",
+        ask: "أسعار البضاعة من التجار بتضل تتغير عليك كل شوي مع وضع المعابر والسوق؟"
+      },
+      {
+        id: "f4", type: "s", act: "s",
+        text: "كل كم فترة تقوم بجرد فعلي للبضاعة في المحل؟",
+        opts: "يوميًا|أسبوعيًا|شهريًا|عند الحاجة|نادرًا|لا",
+        goal: "معرفة وتيرة الجرد وهل يحتاج أداة جرد سريعة من الجوال.",
+        ask: "بتعمل جرد كامل للمحل كل شهر ولا كل أسبوع ولا بس لما تحس في لخبطة؟"
+      },
+      {
+        id: "f5", type: "s", act: "s",
+        text: "كيف تتصرف محاسبيًا مع البضاعة التالفة أو منتهية الصلاحية؟",
+        opts: "يسجله في دفتر|يسجله في برنامج|يخصمه دون تسجيل|لا توجد طريقة محددة",
+        goal: "معرفة هل تُحسب خسائر التالف ضمن المصروفات أم تضيع في الحسابات.",
+        ask: "لما تلاقي علبة منتهية صلاحيتها أو تالفة، بتسجلها خسارة ع الدفتر ولا بترميها وخلص؟"
+      },
+      {
+        id: "f6", type: "s", act: "s",
+        text: "ما الأداة التي تحاسب بها الزبون على الكاشير وقت البيع؟",
+        opts: "باركود وكاشير|حاسبة فقط|برنامج|حساب يدوي",
+        goal: "معرفة هل يدعم المحل الباركود أم يحتاج شاشة بيع سريعة بالبحث أو كاميرا الجوال.",
+        ask: "عند الكاشير لما ييجي الزبون يحاسب، شغال بباركود ولا آلة حاسبة وحساب يدوي؟"
+      },
+      {
+        id: "f7", type: "t", act: "s",
+        text: "كيف تتابع حسابات الموردين والفواتير المستحقة لهم ومواعيد دفعها؟",
+        placeholder: "كيف يرتب فواتير الموردين والدفعات الجزئية...",
+        goal: "فهم تفاصيل كشف حساب المورد والدفعات الجزئية في السوبرماركت.",
+        ask: "الموردين والمناديب اللي بنزلوا لك بضاعة، كيف بترتب فواتيرهم وبتعرف قديش إله عندك وقديش دفعتله؟"
+      },
+      // مطعم أو كافيه (rc)
+      {
+        id: "g1", type: "t", act: "rc",
+        text: "كيف تحسب تكلفة الوجبة أو المشروب الواحد (مواد خام، غاز، تغليف) مع تغيّر الأسعار؟",
+        placeholder: "كيف يسعّر الوجبات والمشروبات مع تغيّر أسعار المواد الخام والغاز...",
+        goal: "تقييم الحاجة لوحدة حساب تكلفة الوصفة (Recipe Costing) وتعديل أسعار المنيو.",
+        ask: "مع تغير أسعار الزيت والدجاج والغاز والبن، كيف بتحسب تكلفة الوجبة أو الكاسة عليك بالضبط؟"
+      },
+      {
+        id: "g2", type: "s", act: "rc",
+        text: "كيف تقيّم حجم الهدر أو التلف في المواد الخام والمطبخ يوميًا؟",
+        opts: "قليل|متوسط|كثير|لا يعرف",
+        goal: "معرفة هل الهدر في المطبخ يمثل نزيفاً مالياً يحتاج متابعة.",
+        ask: "بالمطبخ والبار، بتحس في هدر وتلف بالمواد ولا الأمور مضبوطة وماشية تمام؟"
+      },
+      {
+        id: "g3", type: "m", act: "rc",
+        text: "في ساعات الذروة والضغط، ما أكثر الأخطاء التي تحدث عادةً؟",
+        opts: "تأخير الطلبات|أخطاء في الطلب|مبالغ لا تُسجل|نسيان طلبات|لا شيء",
+        goal: "تحديد الاختناقات التشغيلية وقت الضغط لتصميم شاشة طلبات فائقة السرعة.",
+        ask: "وقت الزحمة وضغط الزباين، شو أكتر خربطة بتصير؟ طلبات بتتأخر أو بتنتسى ولا فواتير ما بتنسجل؟"
+      },
+      {
+        id: "g4", type: "s", act: "rc",
+        text: "كيف تستقبل طلبات الزبائن وتوصلها للمطبخ أو البار حاليًا؟",
+        opts: "شفهيًا|ورقة|هاتف|تطبيق|أكثر من طريقة",
+        goal: "فهم دورة الطلب داخل المطعم/الكافيه وهل يحتاج نظام تذاكر أو طاولات.",
+        ask: "لما زبون يطلب، كيف بتوصل الطلب للمطبخ أو البار؟ بالصوت، ولا ع ورقة، ولا من خلال جهاز؟"
+      },
+      {
+        id: "g5", type: "s", act: "rc",
+        text: "هل لديكم طلبات خارجية (تيك أواي) أو خدمة توصيل (دليفري)؟",
+        opts: "نعم، بشكل متكرر|أحيانًا|لا",
+        goal: "معرفة هل نحتاج حقول نوع الطلب (صالة / سفري / توصيل) ورسوم التوصيل.",
+        ask: "شغلكم أغلبه قعدة بالمحل، ولا في سفري وطلبات توصيل كتير؟"
+      },
+      {
+        id: "g6", type: "t", act: "rc",
+        text: "كيف تحسب الفاتورة النهائية للزبون (خصوصًا للطاولات أو الإضافات)؟ وهل تحدث أخطاء؟",
+        placeholder: "طريقة تجميع الفواتير والإضافات، وأي أخطاء تتكرر وقت الحساب...",
+        goal: "فهم تعقيدات الفاتورة المفتوحة، الإضافات، وتقسيم الدفع بين الكاش والتطبيق البنكي.",
+        ask: "لما زبون يطلب أكتر من شغلة أو يعدّل ع الطلب، كيف بتجمعوا فاتورته؟ وبتصير أحياناً أخطاء بالحسبة؟"
+      }
+    ]
+  },
+  {
+    t: "6 · المال، السيولة، والمصروفات",
+    short: "المال والسيولة",
+    tip: "لا تطلب أرقامًا أو مبالغ أبدًا. اسأل عن طريقة المتابعة والمعرفة المالية فقط.",
+    q: [
+      {
+        id: "h1", type: "m",
+        text: "ما طرق الدفع التي يعتمد عليها زبائنك فعليًا اليوم؟",
+        opts: "النقد|المحافظ الإلكترونية|التحويلات البنكية|الدفع الآجل|وسائل أخرى",
+        goal: "تحديد طرق الدفع الإلزامية في شاشة الكاشير (فصل الكاش عن التطبيق البنكي والآجل).",
+        ask: "الزباين عندك أغلب دفعهم كاش، ولا تطبيق بنكي ومحافظ إلكترونية، ولا في ع الحساب؟"
+      },
+      {
+        id: "h2", type: "s",
+        text: "هل تواجه صعوبة في مطابقة الفلوس الموجودة فعليًا (درج + بنك) مع ما هو مسجل؟",
+        opts: "دائمًا|غالبًا|أحيانًا|نادرًا|لا",
+        goal: "كشف مشكلة عدم تطابق الصندوق (الكاش مقابل التحويلات البنكية والمصاريف).",
+        ask: "آخر اليوم لما تجمع اللي بالدرج واللي ع التطبيق، بتلاقي صعوبة تطابقهم مع اللي بعته؟"
+      },
+      {
+        id: "h3", type: "s",
+        text: "كيف تعرف فعليًا ما إذا كان المحل يربح ويحقق نتيجة جيدة أم لا؟",
+        opts: "مقارنة الإيرادات والمصروفات|حساب المبيعات والمشتريات|من خلال البرنامج|مراجعة مع المحاسب|من النقدية المتوفرة|بالتقدير|لا توجد طريقة واضحة",
+        goal: "كشف الفجوة بين السيولة الظاهرة في اليد والربح الحقيقي بعد خصم المصاريف والتكاليف.",
+        ask: "آخر الأسبوع أو الشهر، كيف بتعرف إن المحل فعلاً ربحان وماشي صح؟ بالحساب الدقيق ولا بالتقدير؟"
+      },
+      {
+        id: "h4", type: "m",
+        text: "ما أنواع المصروفات اليومية والشهرية التي تحرص على تسجيلها؟",
+        opts: "إيجار|كهرباء|مياه|إنترنت واتصالات|أجور|نقل ومواصلات|مشتريات ومواد|صيانة|رسوم والتزامات|لا يسجلها بانتظام",
+        goal: "بناء تصنيفات المصروفات الافتراضية الجاهزة داخل التطبيق (مثل الغاز، البطاريات، الأجور).",
+        ask: "المصاريف اللي بتطلع من الدرج زي الغاز والمواصلات ويوميات العمال والإيجار، أي منها بتسجله أول بأول؟"
+      },
+      {
+        id: "h5", type: "s",
+        text: "متى تقوم بتسجيل المصروفات التي تخرج من المحل؟",
+        opts: "تسجيل فوري|نهاية اليوم|نهاية الأسبوع|عند الحاجة|لا يسجلها",
+        goal: "معرفة مدى الحاجة لزر (صرف سريع) بضغطة واحدة من شاشة البيع حتى لا تُنسى المصاريف.",
+        ask: "لما تطلع فلوس من الدرج تشتري غرض للمحل، بتكتبها فوراً بوقتها ولا بتستنى آخر اليوم؟"
+      },
+      {
+        id: "h6", type: "m",
+        text: "ما الأرقام والتقارير المالية التي تتمنى أن تراها أمامك بضغطة زر؟",
+        opts: "إجمالي المبيعات|إجمالي المصروفات|صافي التدفقات النقدية|الأرباح التقديرية|المبالغ المستحقة له|المبالغ المستحقة عليه|مقارنة الأيام|مقارنة الأشهر|أكثر المنتجات تحقيقًا للإيراد",
+        goal: "تحديد أهم المؤشرات التي سنعرضها في شاشة التقارير والملخص اليومي.",
+        ask: "لو في شاشة بتعطيك ملخص المحل بضغطة زر، شو أكتر 3 أرقام بتحب تعرفهم بسرعة؟"
+      }
+    ]
+  },
+  {
+    t: "7 · العملاء، الموردون، والديون",
+    short: "العملاء والموردون",
+    tip: "موضوع الديون حساس؛ اسأل عن آلية المتابعة فقط ولا تسأل عن أسماء أو مبالغ.",
+    q: [
+      {
+        id: "i1", type: "s",
+        text: "كيف تتابع الديون والمبالغ المستحقة لك عند الزبائن؟",
+        opts: "دفتر|أوراق أو فواتير|برنامج|Excel|الذاكرة|لا ينظمها|لا ينطبق",
+        goal: "معرفة مدى الحاجة لدفتر ذمم إلكتروني منظم للزبائن.",
+        ask: "الزباين اللي إلهم حساب أو بياخدوا بالدين، كيف بترتب حسابهم؟ ع دفتر خاص ولا كيف؟"
+      },
+      {
+        id: "i2", type: "m",
+        text: "ما أكثر المشاكل التي تواجهك عند متابعة حسابات العملاء أو الموردين؟",
+        opts: "نسيان المبالغ المستحقة|عدم معرفة تاريخ المعاملة|صعوبة معرفة إجمالي المديونية|عدم وضوح الحسابات|اختلاف المعلومات بين السجلات|لا توجد مشكلة",
+        goal: "تحديد الميزات المطلوبة في كشف الحساب (تاريخ كل حركة، الرصيد التراكمي، إشعارات السداد).",
+        ask: "شو أكتر شي بيغلبك بموضوع الديون والحسابات مع الزباين أو التجار؟ نسيان التواريخ ولا لخبطة الأرقام؟"
+      },
+      {
+        id: "i3", type: "s",
+        text: "ما مدى اعتماد نشاطك على البيع الآجل (الدين)؟",
+        opts: "نعم، بشكل متكرر|أحيانًا|نادرًا|لا",
+        goal: "قياس أولوية ميزة البيع الآجل والدفعات الجزئية في النسخة الأولى.",
+        ask: "البيع بالدين والحساب الآجل موجود عندك بشكل يومي وكبير، ولا حالات نادرة وبسيطة؟"
+      },
+      {
+        id: "i4", type: "s",
+        text: "كيف تتابع الفواتير والمبالغ المستحقة عليك للموردين والتجار؟",
+        opts: "دفتر|أوراق أو فواتير|برنامج|Excel|الذاكرة|لا ينظمها|لا ينطبق",
+        goal: "فهم الحاجة لقسم خاص بحسابات الموردين منفصل عن الزبائن.",
+        ask: "وبالنسبة لحسابات التجار اللي بتشتري منهم بضاعة، كيف بتعرف قديش إلهم عندك وقديش سددت؟"
+      },
+      {
+        id: "i5", type: "s",
+        text: "هل تحتاج للرجوع السريع إلى سجل التعاملات السابقة مع عميل أو مورد معين؟",
+        opts: "نعم، بشكل أساسي|أحيانًا|لا",
+        goal: "تقييم أهمية شاشة (كشف حساب تفصيلي) قابلة للمشاركة عبر واتساب.",
+        ask: "بتحتاج أحياناً تفرجي الزبون أو التاجر كشف حساب بكل شي أخده ودفعه بالتاريخ عشان ما يصير خلاف؟"
+      }
+    ]
+  },
+  {
+    t: "8 · الأولويات الحقيقية",
+    short: "الأولويات",
+    tip: "اطلب منه اختيار 3 أمور فقط؛ فالاختيار الصعب يكشف ما هو مستعد فعلاً للانتقال من أجله.",
+    q: [
+      {
+        id: "j1", type: "m", max: 3,
+        text: "لو استطعت تحسين 3 أمور فقط في إدارة محلك اليوم، ماذا تختار؟",
+        opts: "تنظيم المبيعات|إدارة المخزون|متابعة المصروفات|متابعة الديون|معرفة نتائج العمل اليومية|تقليل الأخطاء|تقليل الوقت الضائع|سهولة الوصول للمعلومات",
+        goal: "إجبار المشارك على ترتيب أولوياته لاختيار أهم 3 شاشات نبدأ ببرمجتها.",
+        ask: "لو بإيدك تحل بس 3 مشاكل بإدارة المحل وتخلص منهم نهائياً، شو التلاتة اللي بتختارهم أول شي؟"
+      },
+      {
+        id: "j2", type: "s",
+        text: "هل سبق وحاولت حل مشكلتك الأهم باستخدام برنامج أو دفتر جديد أو طريقة أخرى؟",
+        opts: "نعم، ونجحت|نعم، لكن الحل لم يكن مناسبًا|نعم، لكن لم يستمر|لا، لم يحاول",
+        goal: "معرفة إن كانت المشكلة مؤلمة لدرجة أنه بحث لها عن حل سابقاً، ولماذا فشل الحل السابق.",
+        ask: "جربت قبل هيك تنزل تطبيق أو تعمل طريقة جديدة تحل فيها هالشغلة؟ وليش ما كملت عليها؟"
+      },
+      {
+        id: "j3", type: "t",
+        text: "لماذا تعتبر هذه المشكلة تحديدًا هي الأهم بالنسبة لك الآن؟",
+        placeholder: "اكتب الدافع أو السبب الذي ذكره المشارك...",
+        goal: "فهم الدافع العاطفي والعملي الحقيقي خلف الأولوية لاستخدامه في تصميم القيمة والرسالة.",
+        ask: "شو اللي مخلي هالنقطة بالذات هي أهم شي عندك حالياً قبل أي شي تاني؟"
+      },
+      {
+        id: "j4", type: "s",
+        text: "تقديريًا، كم من الوقت اليومي تتوقع أن توفره لو حُلّت هذه المشكلة؟",
+        opts: "أقل من 10 دقائق|10 إلى 30 دقيقة|30 إلى 60 دقيقة|أكثر من ساعة|لا يستطيع التقدير|لا يتعلق بالوقت",
+        goal: "قياس العائد الزمني المتوقع من النظام لتقدير قيمته العملية.",
+        ask: "لو هالشغلة انحلت وصارت بضغطة زر، قديش بتحس بتوفر عليك وقت وتعب كل يوم؟"
+      }
+    ]
+  },
+  {
+    t: "9 · الأجهزة، الكهرباء، والقيود التقنية",
+    short: "التقنية",
+    tip: "فهم واقع الأجهزة والكهرباء والإنترنت في غزة يحدد التقنية المناسبة لبناء النظام.",
+    q: [
+      {
+        id: "k1", type: "m",
+        text: "ما الأجهزة الإلكترونية المتوفرة فعليًا داخل المحل ويمكن استخدامها للعمل؟",
+        opts: "هاتف ذكي|جهاز لوحي|كمبيوتر مكتبي|لابتوب|جهاز POS|طابعة|لا يملك جهازًا مخصصًا",
+        goal: "حسم قرار المنصة (تطبيق أندرويد للجوال/التابلت أم برنامج كمبيوتر) بناءً على الموجود فعلاً.",
+        ask: "شو الأجهزة الموجودة عندك بالمحل هلق؟ جوال أندرويد، تابلت، لابتوب، ولا في طابعة فواتير؟"
+      },
+      {
+        id: "k2", type: "s",
+        text: "عندما ينقطع الإنترنت في المنطقة، هل يتأثر عملك أو يتوقف؟",
+        opts: "نعم، دون تأثير|نعم، مع صعوبات|لا، يتوقف جزء من العمل|لا، يتوقف العمل كثيرًا",
+        goal: "التحقق من حتمية بناء النظام بتقنية (Offline-First) ليعمل بدون إنترنت 100%.",
+        ask: "لما يقطع النت، شغلك بيمشي عادي ولا بيتعطل جزء منه؟"
+      },
+      {
+        id: "k3", type: "m",
+        text: "ما العوائق التي قد تصعّب عليك أو على موظفيك استخدام برنامج إلكتروني؟",
+        opts: "صعوبة الاستخدام|كثرة الخطوات|إدخال بيانات كثيرة|عدم توفر الإنترنت|التكلفة|عدم توفر جهاز|عدم وجود وقت للتعلم|عدم الثقة في حفظ البيانات|لا توجد عوائق",
+        goal: "كشف حواجز التبني (Adoption Barriers) لمعالجتها في التصميم منذ اليوم الأول.",
+        ask: "بصراحة، شو أكتر شي بيخلي صاحب المحل يتردد أو يستصعب يشتغل ع برنامج؟ التعقيد، ولا النت، ولا التكلفة، ولا خوف ع البيانات؟"
+      },
+      {
+        id: "k4", type: "s",
+        text: "كيف تصف تعاملك (وتعامل موظفيك) مع تطبيقات الجوال والبرامج عمومًا؟",
+        opts: "استخدام يومي ومتقدم|استخدام جيد|استخدام بسيط|يحتاج مساعدة|لا يستخدمها",
+        goal: "تحديد مستوى بساطة الواجهة وحجم الأزرار والنصوص لتناسب المستخدم العادي.",
+        ask: "كيف علاقتك وعلاقة الشباب مع تطبيقات الجوال؟ بتتعلموا عليها بسرعة ولا بتحبوا الشي يكون بسيط ومباشر جداً؟"
+      },
+      {
+        id: "k5", type: "s",
+        text: "إلى أي مدى تؤثر مشاكل الكهرباء أو الإنترنت على انتظام شغلك اليومي؟",
+        opts: "نعم، بشكل متكرر|أحيانًا|نادرًا|لا",
+        goal: "تقدير أهمية استهلاك البطارية المنخفض والحفظ المحلي الفوري عند انقطاع الطاقة.",
+        ask: "انقطاع الكهرباء والنت بيأثر على شغلكم بشكل يومي ولا مأمنين حالكم بطاقة شمسية وبطاريات؟"
+      },
+      {
+        id: "k6", type: "s",
+        text: "لو اخترت برنامجًا لمحلك، أي أسلوب تصميم تفضله أكثر؟",
+        opts: "بسيط جدًا|ميزات كثيرة|يستخدم ما يحتاجه فقط|قابل للتخصيص|لا يعرف",
+        goal: "تأكيد فرضية النظام المرن (Modular) الذي يخفي الميزات غير المطلوبة.",
+        ask: "بتفضل البرنامج يكون خفيف وبسيط فيه بس اللي بتحتاجه، ولا يكون مليان خيارات وشاشات كتيرة؟"
+      },
+      {
+        id: "k7", type: "m",
+        text: "ما أهم الشروط التي يجب أن تتوفر في أي نظام حتى تعتمد عليه يوميًا؟",
+        opts: "واجهة عربية|سهولة الاستخدام|سرعة التسجيل|العمل دون إنترنت|حفظ البيانات بأمان|تقارير سهلة|استخدام الهاتف|دعم الطباعة|إضافة أكثر من موظف|تكلفة مناسبة|تدريب أو مساعدة",
+        goal: "ترتيب المتطلبات غير الوظيفية (NFRs) حسب أهميتها للسوق.",
+        ask: "شو أهم الشروط اللي لو توفرت بالبرنامج بتخليك تعتمد عليه وأنت مرتاح؟"
+      }
+    ]
+  },
+  {
+    t: "10 · تقييم الفكرة والاستعداد للتجربة",
+    short: "تقييم الفكرة",
+    tip: "اقرأ عليه الوصف بهدوء: «برنامج بسيط على الجوال بدون نت يسجّل البيع والمصروف والدين والبضاعة ويعطيك ملخصًا آخر اليوم، يتعلمه أي موظف في ساعتين». استمع لرأيه الصريح ولا تحاول إقناعه.",
+    q: [
+      {
+        id: "l1", type: "s",
+        text: "بعد سماع هذه الفكرة، ما مدى أهميتها وفائدتها لطبيعة نشاطك حاليًا؟",
+        opts: "مهم جدًا|مهم|متوسط الأهمية|غير مهم|لا يستطيع التحديد",
+        goal: "قياس مستوى الاحتياج الفعلي للفكرة قبل كتابة سطر كود واحد.",
+        ask: "لو توفر تطبيق بسيط ع الجوال بدون نت يرتبلك البيع والمصاريف والديون ويعطيك صافي يومك، قدّيش بتحسه مهم لشغلك؟"
+      },
+      {
+        id: "l2", type: "m", max: 5,
+        text: "ما أكثر الوظائف التي ستفيدك فعليًا داخل هذا النظام؟",
+        opts: "تسجيل المبيعات|تسجيل المشتريات|متابعة المخزون|متابعة التلف والفقد|تسجيل المصروفات|متابعة العملاء|متابعة الموردين|متابعة الديون|نتائج العمل اليومية|تقارير أسبوعية وشهرية",
+        goal: "تحديد قائمة الميزات الأساسية للنسخة الأولى (MVP Feature Set).",
+        ask: "من بين هالشغلات، شو أكتر 4 أو 5 ميزات لو موجودين بالتطبيق رح تستخدمهم فعلاً كل يوم؟"
+      },
+      {
+        id: "l3", type: "s",
+        text: "إذا جهزنا نسخة تجريبية بسيطة تناسب محلك، هل أنت مستعد لتجربتها وإبداء رأيك؟",
+        opts: "مستعد للتجربة|ربما، إذا كانت سهلة|ربما، إذا كانت مجانية|غير مستعد حاليًا",
+        goal: "بناء قائمة أوائل المستخدمين (Early Adopters) لاختبار النسخة الأولى ميدانياً.",
+        ask: "لو جهزنا نسخة أولية بسيطة وجربناها عندك أسبوعين مجاناً تعطينا ملاحظاتك عليها، بتكون مستعد تجربها؟"
+      },
+      {
+        id: "l4", type: "s",
+        text: "لو أثبت النظام أنه يريحك ويوفر عليك وقتًا وفلوسًا، ما الاشتراك الشهري المعقول بالنسبة لك؟",
+        opts: "لا شيء|أقل من 20 شيكل|20–50 شيكل|أكثر من 50 شيكل",
+        goal: "اختبار القدرة والرغبة الحقيقية في الدفع (Willingness to Pay) في ظل ظروف غزة.",
+        ask: "لو النظام فعلاً ريّحك ووفر عليك لخبطة ووقت، كم بتشوف اشتراك شهري منطقي ومقدور عليه بهالظروف؟"
+      },
+      {
+        id: "l5", type: "t",
+        text: "أهم اقتباسات المشارك الحرفية وملاحظات المقابِل الشخصية",
+        placeholder: "دوّن هنا أبرز جملة قالها المشارك بلسانه وأي ملاحظات لاحظتها داخل المحل...",
+        goal: "توثيق الجمل العفوية ولغة الجسد والملاحظات التي لم تغطها الاختيارات.",
+        ask: "(خانة خاصة بك كمقابِل: سجّل هنا أهم جملة قالها المشارك بلسانه أو أي ملاحظة شفتها بالمحل)"
+      },
+      {
+        id: "l6", type: "s",
+        text: "كيف تفضل أن يعرض لك النظام ملخص يومك ومعلوماتك؟",
+        opts: "شاشة بسيطة بأهم المعلومات|تقارير تفصيلية|رسوم بيانية|ملخص يومي",
+        goal: "تصميم شاشة النتائج والتقارير بالطريقة الأسهل قراءة لصاحب المحل.",
+        ask: "آخر اليوم بتحب تشوف رقمين تلاتة ملخصين ع السريع، ولا بتحب تقارير مفصلة ورسوم بيانية؟"
+      },
+      {
+        id: "l7", type: "m",
+        text: "بصراحة تامة، ما السبب الذي قد يجعلك ترفض أو تتوقف عن استخدام نظام كهذا؟",
+        opts: "التكلفة|صعوبة الاستخدام|عدم الثقة في البيانات|عدم وجود وقت|عدم توفر الإنترنت|عدم توفر جهاز|عدم مناسبته لنشاطه|لا حاجة حقيقية له",
+        goal: "معرفة المخاطر القاتلة التي قد تسبب انسحاب المستخدم (Churn) لتفاديها مسبقاً.",
+        ask: "لو افترضنا جربته وما كملت عليه، شو أكتر سبب ممكن يخليك تتركه وترجع للدفتر؟"
+      },
+      {
+        id: "l8", type: "t",
+        text: "ما توقعاتك من النظام؟ وهل هناك احتياج مهم في محلك لم نسألك عنه؟",
+        placeholder: "سجّل أي أفكار أو احتياجات إضافية ذكرها المشارك في الختام...",
+        goal: "فتح المجال لاكتشاف أفكار ذهبية ومشاكل غير متوقعة من قلب الميدان.",
+        ask: "في الختام، في شغلة مهمة بتخص شغلك ما سألتك عنها وحابب ننتبه إلها لو عملنا النظام؟"
+      }
+    ]
+  }
+];
+
+const QF = ST.flatMap(s => s.q);
+const QMAP = Object.fromEntries(QF.map(q => [q.id, q]));
+const $ = s => document.querySelector(s);
+
+// =========================================================================
+// 3. حالة التطبيق وطبقة التخزين (IndexedDB + localStorage backup)
+// =========================================================================
+let db, list = [], A = {}, act = "", meta = {}, step = 0, view = "dash";
+let editId = null, editDate = null;
+let showGuides = true;
+try {
+  const savedGuidePref = localStorage.getItem("fs_guides");
+  if (savedGuidePref !== null) showGuides = savedGuidePref === "1";
+} catch (e) {}
+
+let toastTimer = null;
+function notify(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = "none"; }, 3000);
+}
+
+const idb = () => new Promise((res, rej) => {
+  const q = indexedDB.open("fieldstudy", 1);
+  q.onupgradeneeded = () => {
+    if (!q.result.objectStoreNames.contains("iv")) {
+      q.result.createObjectStore("iv", { keyPath: "id", autoIncrement: true });
+    }
+  };
+  q.onsuccess = () => { db = q.result; res(); };
+  q.onerror = () => rej(q.error);
+});
+
+const st = m => db.transaction("iv", m).objectStore("iv");
+
+const wr = f => new Promise((res, rej) => {
+  const t = db.transaction("iv", "readwrite");
+  f(t.objectStore("iv"));
+  t.oncomplete = res;
+  t.onerror = () => rej(t.error);
+});
+
+const load = () => new Promise(res => {
+  const q = st("readonly").getAll();
+  q.onsuccess = () => {
+    list = q.result || [];
+    try { localStorage.setItem("fs_bk", JSON.stringify(list)); } catch (e) {}
+    res();
+  };
+  q.onerror = () => { list = []; res(); };
+});
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+}[c]));
+
+const tally = (id, sc) => {
+  const m = {};
+  list.forEach(i => {
+    if (sc && i.act !== sc) return;
+    [].concat((i.a && i.a[id]) || []).forEach(x => {
+      if (x) m[x] = (m[x] || 0) + 1;
+    });
+  });
+  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+};
+
+const bars = (t, id, sc) => {
+  const d = tally(id, sc), mx = d[0] ? d[0][1] : 1;
+  return `<div class="cd"><h3>${esc(t)}</h3>${d.length
+    ? d.map(([k, v]) => `<div class="br"><span>${esc(k)}</span><i style="width:${Math.max(4, Math.round(v / mx * 40))}%"></i><em>${v}</em></div>`).join("")
+    : '<div class="nt">لا بيانات بعد</div>'
+  }</div>`;
+};
+
+const ring = (n, by) => {
+  if (!n) return "#22314d 0% 100%";
+  let a = 0;
+  return Object.keys(AC).map((k, i) => {
+    const s = a;
+    a += by(k) / n * 100;
+    return `${CL[i]} ${s}% ${a}%`;
+  }).join(",");
+};
+
+function getStageQuestions(stageIdx, activityCode) {
+  return ST[stageIdx].q.filter(q => !q.act || q.act.includes(activityCode));
+}
+
+function getQuestionStartIndex(stageIdx, activityCode) {
+  let count = 0;
+  for (let i = 0; i < stageIdx; i++) {
+    count += getStageQuestions(i, activityCode).length;
+  }
+  return count;
+}
+
+function isStageAnswered(stageIdx, activityCode) {
+  const qs = getStageQuestions(stageIdx, activityCode);
+  return qs.some(q => {
+    const v = A[q.id];
+    return Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim());
+  });
+}
+
+function resetInterviewState() {
+  A = {};
+  act = "";
+  meta = { n: "", a: "" };
+  step = 0;
+  editId = null;
+  editDate = null;
+}
+
+// =========================================================================
+// 4. التنقل وبناء الشاشات الخمس
+// =========================================================================
+function go(v) {
+  view = v;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  render();
+  scrollTo(0, 0);
+}
+
+document.querySelectorAll("nav button").forEach(b => {
+  b.onclick = () => {
+    if (b.dataset.v === "new") {
+      resetInterviewState();
+    }
+    go(b.dataset.v);
+  };
+});
+
+function render() {
+  const m = $("#m");
+
+  // -----------------------------------------------------------------------
+  // الشاشة 1: لوحة التحكم والتحليلات الفورية
+  // -----------------------------------------------------------------------
+  if (view === "dash") {
+    const n = list.length;
+    const by = k => list.filter(i => i.act === k).length;
+    const readyPct = n ? Math.round(list.filter(i => /^مستعد/.test((i.a && i.a.l3) || "")).length / n * 100) : 0;
+    const topDiff = (tally("d1")[0] || ["—"])[0];
+
+    m.innerHTML = `
+      <div class="hero">
+        <h2>لوحة التحكم</h2>
+        <p>نظرة شاملة على مقابلات دراسة احتياجات الأنشطة التجارية · ${new Date().toLocaleDateString("ar")}</p>
+        <span class="live">● يعمل دون إنترنت · البيانات محفوظة على جهازك</span>
+      </div>
+      <div class="g">
+        <div class="k"><i class="ic">📋</i><b>${n}</b><span>إجمالي المقابلات</span></div>
+        <div class="k"><i class="ic">🚀</i><b>${readyPct}%</b><span>مستعدون للتجربة فورًا</span></div>
+        <div class="k"><i class="ic">🔥</i><b style="font-size:19px;line-height:1.65">${esc(topDiff)}</b><span>أكثر صعوبة تكرارًا</span></div>
+        <div class="cd dn">
+          <div class="ring" style="background:conic-gradient(${ring(n, by)})"><b>${n}</b></div>
+          <div class="lg">${Object.entries(AC).map(([k, v], i) => `<div><i style="background:${CL[i]}"></i>${IC[k]} ${esc(v)}: <b style="color:#fff">${by(k)}</b></div>`).join("")}</div>
+        </div>
+      </div>
+      ${n < 5 ? '<div class="tip">💡 المؤشرات لا تكون موثوقة قبل 5 مقابلات تقريبًا لكل نشاط. ابدأ بمقابلات تجريبية وعدّل أسلوبك.</div>' : ""}
+      <div class="g">
+        ${bars("أبرز الصعوبات", "d1")}
+        ${bars("أهمية الفكرة", "l1")}
+        ${bars("الاستعداد للتجربة", "l3")}
+        ${bars("المبلغ الشهري المتوقع", "l4")}
+        ${bars("طرق الإدارة الحالية", "b1")}
+        ${bars("الأجهزة المتوفرة", "k1")}
+        ${bars("أولويات التحسين", "j1")}
+        ${bars("الوظائف الأنفع", "l2")}
+      </div>
+      <h2 style="margin-top:22px">الصعوبات حسب النشاط</h2>
+      <div class="g">${Object.entries(AC).map(([k, v]) => bars(`${IC[k]} ${v}`, "d1", k)).join("")}</div>
+    `;
+  }
+
+  // -----------------------------------------------------------------------
+  // الشاشة 2: مقابلة جديدة (أو تعديل مقابلة محفوظة)
+  // -----------------------------------------------------------------------
+  else if (view === "new") {
+    const editBanner = editId ? `
+      <div class="edit-banner">
+        <span>✏️ وضع التعديل: أنت تقوم الآن بتحديث بيانات <b>المقابلة #${editId}</b>.</span>
+        <button class="bt s sm" id="cancel-edit">إلغاء التعديل</button>
+      </div>
+    ` : "";
+
+    if (step === 0) {
+      m.innerHTML = `
+        ${editBanner}
+        <h2>${editId ? `تعديل بيانات المقابلة #${editId}` : "مقابلة جديدة"}</h2>
+        <div class="tip">اختر نوع النشاط أولًا. سيعرض البرنامج الأسئلة الخاصة به فقط مع إرشادات <b>الهدف من السؤال</b> و<b>كيفية توصيله للمشارك</b> تحت كل سؤال. الأسماء اختيارية والبيانات تُحفظ على جهازك فقط.</div>
+        <div class="q">
+          <div class="q-head">
+            <div class="q-title-wrap"><span class="q-num">خطوة 0</span><p class="q-text">اختر نوع النشاط التجاري</p></div>
+            <span class="q-type">مطلوب للبدء</span>
+          </div>
+          <div class="opts">
+            ${Object.entries(AC).map(([k, v]) => `
+              <label class="o">
+                <input type="radio" name="act" value="${k}" ${act === k ? "checked" : ""}>
+                <span>${IC[k]} ${esc(v)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+        <div class="r">
+          <input type="text" id="mn" placeholder="اسم النشاط أو المحل (اختياري)" value="${esc(meta.n || "")}">
+          <input type="text" id="ma" placeholder="المنطقة / الحي (اختياري)" value="${esc(meta.a || "")}">
+        </div>
+        <button class="bt" id="go-start">${editId ? "متابعة التعديل ←" : "ابدأ المقابلة ←"}</button>
+      `;
+
+      if ($("#cancel-edit")) {
+        $("#cancel-edit").onclick = () => { resetInterviewState(); go("list"); };
+      }
+
+      $("#go-start").onclick = () => {
+        const c = document.querySelector("[name=act]:checked");
+        if (!c) {
+          notify("يرجى اختيار نوع النشاط أولًا");
+          return;
+        }
+        act = c.value;
+        meta = { n: $("#mn").value.trim(), a: $("#ma").value.trim() };
+        step = 1;
+        render();
+        scrollTo(0, 0);
+      };
+    } else {
+      const stageIdx = step - 1;
+      const S = ST[stageIdx];
+      const qs = getStageQuestions(stageIdx, act);
+      const startNum = getQuestionStartIndex(stageIdx, act);
+
+      m.innerHTML = `
+        ${editBanner}
+        <div class="stage-top">
+          <h2>
+            <span>${esc(S.t)}</span>
+            <span class="stage-badge">المرحلة ${step} من ${ST.length}</span>
+            <span class="act-tag" style="border-color:${AC_COLOR[act]}66;color:${AC_COLOR[act]}">${IC[act]} ${esc(AC[act])}</span>
+          </h2>
+          <button type="button" id="toggle-guides" class="guide-toggle ${showGuides ? "" : "off"}">
+            ${showGuides ? "👁️ إخفاء إرشادات المقابِل" : "👁️ إظهار إرشادات المقابِل"}
+          </button>
+        </div>
+
+        <div class="pb"><i style="width:${Math.round(step / ST.length * 100)}%"></i></div>
+
+        <div class="stage-pills" aria-label="التنقل بين المراحل">
+          <button type="button" class="stage-pill" data-jump="0">0 · النشاط</button>
+          ${ST.map((stObj, idx) => {
+            const cls = (idx + 1 === step) ? "cur" : (isStageAnswered(idx, act) ? "done" : "");
+            return `<button type="button" class="stage-pill ${cls}" data-jump="${idx + 1}">${idx + 1} · ${esc(stObj.short)}</button>`;
+          }).join("")}
+        </div>
+
+        <div class="tip">💬 نصيحة للمقابِل: ${esc(S.tip)}</div>
+
+        ${qs.map((q, idx) => {
+          const qNum = startNum + idx + 1;
+          const curVal = A[q.id];
+          const selCount = Array.isArray(curVal) ? curVal.length : 0;
+          let typeBadge = q.type === "t" ? "إجابة نصية" : (q.type === "m" ? "اختيار متعدد" : "اختيار واحد");
+          if (q.max) typeBadge = q.max === 3 ? "3 كحد أقصى" : `حتى ${q.max} اختيارات`;
+
+          const limitCounter = q.max
+            ? `<span id="cnt-${q.id}" class="q-limit ${selCount >= q.max ? "full" : ""}">تم اختيار ${selCount} من ${q.max}</span>`
+            : "";
+
+          const controls = q.type === "t"
+            ? `<textarea data-q="${q.id}" placeholder="${esc(q.placeholder || "اكتب ملاحظات المشارك وإجابته هنا...")}">${esc(curVal || "")}</textarea>`
+            : `<div class="opts">${q.opts.split("|").map(o => {
+                const checked = [].concat(curVal || []).includes(o);
+                return `<label class="o"><input type="${q.type === "m" ? "checkbox" : "radio"}" name="${q.id}" data-q="${q.id}" value="${esc(o)}" ${checked ? "checked" : ""}><span>${esc(o)}</span></label>`;
+              }).join("")}</div>`;
+
+          return `
+            <div class="q" id="card-${q.id}">
+              <div class="q-head">
+                <div class="q-title-wrap">
+                  <span class="q-num">س${qNum}</span>
+                  <p class="q-text">${esc(q.text)}</p>
+                </div>
+                <div class="q-badges">
+                  <span class="q-type">${typeBadge}</span>
+                  ${limitCounter}
+                </div>
+              </div>
+              <div class="q-guide ${showGuides ? "" : "hide"}">
+                <p class="q-guide-row"><span class="q-guide-lbl goal">🎯 الهدف من السؤال:</span>${esc(q.goal)}</p>
+                <p class="q-guide-row"><span class="q-guide-lbl ask">🗣️ كيف توصّله للشخص:</span>«${esc(q.ask)}»</p>
+              </div>
+              ${controls}
+            </div>
+          `;
+        }).join("")}
+
+        <div class="actions-bar">
+          <button type="button" class="bt s" id="pv">→ السابق</button>
+          <div>
+            ${editId ? `<button type="button" class="bt s" id="save-now">حفظ التعديلات الآن ✓</button>` : ""}
+            <button type="button" class="bt" id="nx">${step === ST.length ? (editId ? "حفظ التعديلات ✓" : "حفظ المقابلة ✓") : "التالي ←"}</button>
+          </div>
+        </div>
+      `;
+
+      if ($("#cancel-edit")) {
+        $("#cancel-edit").onclick = () => { resetInterviewState(); go("list"); };
+      }
+
+      $("#toggle-guides").onclick = () => {
+        showGuides = !showGuides;
+        try { localStorage.setItem("fs_guides", showGuides ? "1" : "0"); } catch (e) {}
+        document.querySelectorAll(".q-guide").forEach(el => el.classList.toggle("hide", !showGuides));
+        const btn = $("#toggle-guides");
+        btn.classList.toggle("off", !showGuides);
+        btn.textContent = showGuides ? "👁️ إخفاء إرشادات المقابِل" : "👁️ إظهار إرشادات المقابِل";
+      };
+
+      m.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.onclick = () => {
+          step = Number(btn.dataset.jump);
+          render();
+          scrollTo(0, 0);
+        };
+      });
+
+      const persistInterview = async () => {
+        const record = {
+          act,
+          meta: { n: meta.n || "", a: meta.a || "" },
+          a: JSON.parse(JSON.stringify(A)),
+          date: editId && editDate ? editDate : new Date().toISOString()
+        };
+        if (editId !== null) record.id = editId;
+        await wr(s => s.put(record));
+        await load();
+        const wasEdit = Boolean(editId);
+        resetInterviewState();
+        notify(wasEdit ? "تم تحديث المقابلة بنجاح ✓" : "تم حفظ المقابلة بنجاح ✓");
+        go("list");
+      };
+
+      if ($("#save-now")) $("#save-now").onclick = persistInterview;
+
+      $("#pv").onclick = () => {
+        step--;
+        render();
+        scrollTo(0, 0);
+      };
+
+      $("#nx").onclick = async () => {
+        if (step < ST.length) {
+          step++;
+          render();
+          scrollTo(0, 0);
+        } else {
+          await persistInterview();
+        }
+      };
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // الشاشة 3: سجل المقابلات المحفوظة + العرض والطباعة والتعديل والحذف
+  // -----------------------------------------------------------------------
+  else if (view === "list") {
+    m.innerHTML = `
+      <h2>المقابلات المحفوظة</h2>
+      ${list.length
+        ? `<div class="table-wrap"><table>
+            <tr><th>#</th><th>التاريخ</th><th>النشاط</th><th>الاسم / المنطقة</th><th>الإجراءات</th></tr>
+            ${[...list].reverse().map(i => `
+              <tr>
+                <td><b>${i.id}</b></td>
+                <td>${esc((i.date || "").slice(0, 10))}</td>
+                <td><span class="act-pill" style="border-color:${AC_COLOR[i.act] || "#22314d"}55;color:${AC_COLOR[i.act] || "#e6edf7"}">${IC[i.act] || ""} ${esc(AC[i.act] || i.act)}</span></td>
+                <td>${esc((i.meta && i.meta.n) || "—")} ${i.meta && i.meta.a ? `· <span style="color:var(--m)">${esc(i.meta.a)}</span>` : ""}</td>
+                <td style="white-space:nowrap">
+                  <button class="bt s sm" data-s="${i.id}">عرض</button>
+                  <button class="bt s sm" data-e="${i.id}">تعديل</button>
+                  <button class="bt d sm" data-d="${i.id}">حذف</button>
+                </td>
+              </tr>
+            `).join("")}
+          </table></div>`
+        : '<div class="cd nt">لا توجد مقابلات بعد. اضغط على «🎙️ مقابلة جديدة» من القائمة الجانبية للبدء.</div>'
+      }
+    `;
+
+    // تأكيد الحذف بضغطتين دون استخدام confirm()
+    m.querySelectorAll("[data-d]").forEach(b => {
+      b.onclick = async () => {
+        if (!b.dataset.c) {
+          b.dataset.c = "1";
+          b.textContent = "تأكيد الحذف؟";
+          setTimeout(() => {
+            if (b.isConnected) {
+              delete b.dataset.c;
+              b.textContent = "حذف";
+            }
+          }, 3000);
+          return;
+        }
+        await wr(s => s.delete(+b.dataset.d));
+        await load();
+        notify("تم حذف المقابلة");
+        render();
+      };
+    });
+
+    // تعديل مقابلة محفوظة
+    m.querySelectorAll("[data-e]").forEach(b => {
+      b.onclick = () => {
+        const i = list.find(x => x.id === +b.dataset.e);
+        if (!i) return;
+        editId = i.id;
+        editDate = i.date;
+        act = i.act;
+        meta = { n: (i.meta && i.meta.n) || "", a: (i.meta && i.meta.a) || "" };
+        A = JSON.parse(JSON.stringify(i.a || {}));
+        step = 1;
+        go("new");
+      };
+    });
+
+    // عرض تقرير المقابلة المنظم حسب المراحل مع زر الطباعة
+    m.querySelectorAll("[data-s]").forEach(b => {
+      b.onclick = () => {
+        const i = list.find(x => x.id === +b.dataset.s);
+        if (!i) return;
+        const stagesHtml = ST.map((stObj, idx) => {
+          const answered = getStageQuestions(idx, i.act).filter(q => {
+            const v = i.a && i.a[q.id];
+            return Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim());
+          });
+          if (!answered.length) return "";
+          return `
+            <div class="rep-stage">
+              <div class="rep-stage-h">${esc(stObj.t)}</div>
+              ${answered.map(q => `
+                <div class="rep-item">
+                  <div class="rep-q">${esc(q.text)}</div>
+                  <div class="rep-a">${esc([].concat(i.a[q.id]).join("، "))}</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }).join("");
+
+        m.innerHTML = `
+          <div class="actions-bar no-print" style="margin-top:0;margin-bottom:16px">
+            <button class="bt s" onclick="go('list')">← رجوع للمقابلات</button>
+            <div>
+              <button class="bt s" id="rep-edit">✏️ تعديل</button>
+              <button class="bt" onclick="window.print()">🖨️ طباعة التقرير</button>
+            </div>
+          </div>
+          <div class="cd" style="margin-bottom:18px">
+            <h2 style="margin-bottom:6px">مقابلة #${i.id} — ${IC[i.act] || ""} ${esc(AC[i.act] || i.act)}</h2>
+            <div style="color:var(--m);font-size:13.5px">
+              التاريخ: <b>${esc((i.date || "").slice(0, 10))}</b>
+              ${i.meta && i.meta.n ? ` · النشاط: <b>${esc(i.meta.n)}</b>` : ""}
+              ${i.meta && i.meta.a ? ` · المنطقة: <b>${esc(i.meta.a)}</b>` : ""}
+            </div>
+          </div>
+          ${stagesHtml || '<div class="cd nt">لم يتم تسجيل إجابات في هذه المقابلة.</div>'}
+        `;
+
+        $("#rep-edit").onclick = () => {
+          editId = i.id;
+          editDate = i.date;
+          act = i.act;
+          meta = { n: (i.meta && i.meta.n) || "", a: (i.meta && i.meta.a) || "" };
+          A = JSON.parse(JSON.stringify(i.a || {}));
+          step = 1;
+          go("new");
+        };
+        scrollTo(0, 0);
+      };
+    });
+  }
+
+  // -----------------------------------------------------------------------
+  // الشاشة 4: التصدير والنسخ الاحتياطي (JSON + .xlsx + CSV + استرجاع)
+  // -----------------------------------------------------------------------
+  else if (view === "data") {
+    m.innerHTML = `
+      <h2>التصدير والنسخ الاحتياطي</h2>
+      <div class="cd">
+        <p style="margin-top:0">بياناتك تُحفظ محليًا داخل متصفح هذا الجهاز (IndexedDB + نسخة احتياطية فورية في LocalStorage). احرص على أخذ نسخة احتياطية آخر كل يوم مقابلات، لأن مسح بيانات المتصفح يحذفها.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px">
+          <button class="bt" id="ej">نسخة احتياطية (JSON)</button>
+          <button class="bt" id="ex">📗 تصدير Excel منسّق (.xlsx)</button>
+          <button class="bt s" id="ec">CSV</button>
+        </div>
+        <div style="padding-top:14px;border-top:1px solid var(--l)">
+          <label style="display:block;font-weight:700;margin-bottom:8px">استرجاع نسخة احتياطية (JSON):</label>
+          <input type="file" id="im" accept=".json,application/json">
+        </div>
+      </div>
+    `;
+
+    const dl = (n, t, ty) => {
+      const a = document.createElement("a");
+      const url = URL.createObjectURL(new Blob([t], { type: ty }));
+      a.href = url;
+      a.download = n;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    $("#ej").onclick = () => {
+      dl("backup.json", JSON.stringify(list, null, 2), "application/json");
+      notify("تم تحميل النسخة الاحتياطية (backup.json)");
+    };
+
+    $("#ec").onclick = () => {
+      const q = s => '"' + String(s ?? "").replace(/"/g, '""') + '"';
+      const header = ["#", "التاريخ", "النشاط", "الاسم", "المنطقة", ...QF.map(x => x.text)].map(q).join(",");
+      const rows = list.map(i => [
+        i.id,
+        (i.date || "").slice(0, 10),
+        AC[i.act] || i.act,
+        (i.meta && i.meta.n) || "",
+        (i.meta && i.meta.a) || "",
+        ...QF.map(x => [].concat((i.a && i.a[x.id]) || []).join("؛"))
+      ].map(q).join(","));
+      dl("interviews.csv", "\ufeff" + [header, ...rows].join("\n"), "text/csv;charset=utf-8");
+      notify("تم تصدير ملف CSV بنجاح");
+    };
+
+    $("#im").onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if (!Array.isArray(parsed)) throw new Error("invalid");
+          for (const item of parsed) {
+            const copy = Object.assign({}, item);
+            delete copy.id;
+            await wr(s => s.put(copy));
+          }
+          await load();
+          notify(`تم استرجاع ${parsed.length} مقابلة بنجاح ✓`);
+          go("list");
+        } catch (err) {
+          notify("تعذر قراءة ملف النسخة الاحتياطية؛ تأكد أنه ملف JSON صالح");
+        }
+      };
+      r.readAsText(f);
+    };
+  }
+
+  // -----------------------------------------------------------------------
+  // الشاشة 5: دليل الاستخدام الميداني
+  // -----------------------------------------------------------------------
+  else {
+    m.innerHTML = `
+      <h2>دليل الاستخدام</h2>
+      <div class="cd" style="line-height:2.05">
+        <b style="color:var(--p)">قبل المقابلة</b><br>
+        • افتح «مقابلة جديدة» واختر نوع النشاط، ولن تظهر لك إلا الأسئلة الخاصة بمجال المشارك.<br>
+        • اجلس معه في وقت هادئ بعيدًا عن ذروة الزبائن. المدة المثالية 15 إلى 20 دقيقة.<br><br>
+        <b style="color:var(--p)">أثناء المقابلة</b><br>
+        • اسأل بكلامك الطبيعي ولا تقرأ الأسئلة حرفيًا كأنها امتحان، ثم اختر الإجابة الأقرب لما قاله.<br>
+        • اطلب القصص والمواقف الحقيقية: «احكيلي عن آخر مرة» أفضل بكثير من «هل عندك مشكلة؟».<br>
+        • اكتب كلامه الحرفي في الخانات النصية، فهو أثمن مادة لتحليل السوق.<br>
+        • لا تعرض فكرة البرنامج قبل الوصول للمرحلة 10 حتى لا تؤثر على إجاباته.<br><br>
+        <b style="color:var(--a)">كيف تستفيد من صندوق الإرشادات الجديد؟</b><br>
+        • تحت كل سؤال ستجد سطرين: <b>🎯 الهدف من السؤال</b> ليفهم المقابِل لماذا نسأل وما المعلومة التي نبحث عنها، و<b>🗣️ كيف توصّله للشخص</b> بصياغة طبيعية محترمة ومريحة.<br>
+        • إذا كان صاحب المحل يجلس بجانبك وينظر إلى الشاشة، اضغط على زر <b>«👁️ إخفاء إرشادات المقابِل»</b> في أعلى المرحلة لإخفاء الصناديق فورًا بضغطة واحدة.<br><br>
+        <b style="color:var(--p)">بعد المقابلة</b><br>
+        • خذ نسخة احتياطية آخر كل يوم من قسم «التصدير والنسخ».<br>
+        • ابدأ بـ 5 مقابلات تجريبية، ثم راجع الإجابات وحدد الأسئلة التي احتاجت توضيحًا.<br>
+        • بعد 15 إلى 20 مقابلة، اختر مشكلة أو اثنتين تتكرر عند الجميع وابنِ نسخة أولى صغيرة لهما فقط.
+      </div>
+    `;
+  }
+}
+
+// =========================================================================
+// 5. التقاط الإجابات وتطبيق الحدود القصوى (d1=5, j1=3, l2=5) بلطف
+// =========================================================================
+document.addEventListener("input", e => {
+  const t = e.target;
+  const id = t && t.dataset && t.dataset.q;
+  if (!id) return;
+
+  if (t.type === "checkbox") {
+    const qDef = QMAP[id];
+    const s = new Set(Array.isArray(A[id]) ? A[id] : []);
+    if (t.checked) {
+      if (qDef && qDef.max && s.size >= qDef.max) {
+        t.checked = false;
+        const card = $(`#card-${id}`);
+        if (card) {
+          card.classList.remove("shake");
+          void card.offsetWidth;
+          card.classList.add("shake");
+        }
+        notify(`الحد الأقصى لهذا السؤال هو ${qDef.max} اختيارات فقط`);
+        return;
+      }
+      s.add(t.value);
+    } else {
+      s.delete(t.value);
+    }
+    A[id] = [...s];
+    if (qDef && qDef.max) {
+      const cntEl = $(`#cnt-${id}`);
+      if (cntEl) {
+        cntEl.textContent = `تم اختيار ${s.size} من ${qDef.max}`;
+        cntEl.classList.toggle("full", s.size >= qDef.max);
+      }
+    }
+  } else {
+    A[id] = t.value;
+  }
+});
+
+// =========================================================================
+// 6. مولّد ملف Excel المنسّق (.xlsx) النقي بـ JavaScript (CRC32 + ZIP + OOXML)
+// =========================================================================
+const T32 = (() => {
+  const t = [];
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+const crc = b => {
+  let c = -1;
+  for (const x of b) c = T32[(c ^ x) & 255] ^ (c >>> 8);
+  return (c ^ -1) >>> 0;
+};
+
+function zip(F) {
+  const e = new TextEncoder(), P = [], C = [];
+  let o = 0;
+  const n2 = n => [n & 255, n >> 8 & 255];
+  const n4 = n => [n & 255, n >> 8 & 255, n >> 16 & 255, n >>> 24 & 255];
+  for (const [n, s] of F) {
+    const nb = e.encode(n), d = e.encode(s);
+    const m = [...n4(crc(d)), ...n4(d.length), ...n4(d.length)];
+    const h = new Uint8Array([0x50, 0x4b, 3, 4, 20, 0, 0, 0, 0, 0, 0, 0, 0x21, 0, ...m, ...n2(nb.length), 0, 0, ...nb]);
+    P.push(h, d);
+    C.push(new Uint8Array([0x50, 0x4b, 1, 2, 20, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0x21, 0, ...m, ...n2(nb.length), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...n4(o), ...nb]));
+    o += h.length + d.length;
+  }
+  const cs = C.reduce((a, b) => a + b.length, 0);
+  return [...P, ...C, new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...n2(F.length), ...n2(F.length), ...n4(cs), ...n4(o), 0, 0])];
+}
+
+const cn = n => {
+  let s = "";
+  for (n++; n; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s;
+  return s;
+};
+
+const X = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+const HD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+
+const sheet = (rows, w, af) =>
+  `${HD}<worksheet ${NS}><sheetViews><sheetView rightToLeft="1" showGridLines="0" workbookViewId="0">${af ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : ""}</sheetView></sheetViews><cols>${w.map((x, i) => `<col min="${i + 1}" max="${i + 1}" width="${x}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}"${r.h ? ` ht="${r.h}" customHeight="1"` : ""}>${r.map((c, j) => `<c r="${cn(j)}${i + 1}" s="${c[1]}" t="inlineStr"><is><t xml:space="preserve">${X(c[0])}</t></is></c>`).join("")}</row>`).join("")}</sheetData>${af ? `<autoFilter ref="A1:${cn(w.length - 1)}${rows.length}"/>` : ""}</worksheet>`;
+
+const fl = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+const fo = (b, z, c) => `<font>${b ? "<b/>" : ""}<sz val="${z}"/><color rgb="FF${c}"/><name val="Arial"/></font>`;
+const bd = `<border>${["left", "right", "top", "bottom"].map(s => `<${s} style="thin"><color rgb="FFC9D3E0"/></${s}>`).join("")}<diagonal/></border>`;
+const xf = (f, fi, b, h, v) => `<xf numFmtId="0" fontId="${f}" fillId="${fi}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${h}" vertical="${v}" wrapText="1" readingOrder="2"/></xf>`;
+
+const STY = `${HD}<styleSheet ${NS}><fonts count="4">${fo(0, 11, "1B2A3A")}${fo(1, 11, "FFFFFF")}${fo(1, 18, "14304F")}${fo(1, 11, "14304F")}</fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fl("14304F")}${fl("EEF3F9")}${fl("F08A24")}${fl("FFF4E5")}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="7">${xf(0, 0, 0, "general", "top")}${xf(1, 2, 1, "center", "center")}${xf(0, 0, 1, "general", "top")}${xf(0, 3, 1, "general", "top")}${xf(2, 0, 0, "general", "center")}${xf(1, 4, 1, "center", "center")}${xf(3, 5, 1, "general", "center")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+
+function mkx() {
+  const H = ["#", "التاريخ", "النشاط", "الاسم", "المنطقة", ...QF.map(x => x.text)];
+  const R = [H.map(h => [h, 1])];
+  R[0].h = 46;
+  list.forEach((i, k) => R.push([
+    i.id,
+    (i.date || "").slice(0, 10),
+    AC[i.act] || i.act,
+    (i.meta && i.meta.n) || "",
+    (i.meta && i.meta.a) || "",
+    ...QF.map(x => [].concat((i.a && i.a[x.id]) || []).join("، "))
+  ].map(v => [v, k % 2 ? 3 : 2])));
+
+  const S = [
+    [["ملخص دراسة الأنشطة التجارية", 4]],
+    [],
+    [["النشاط", 1], ["عدد المقابلات", 1]],
+    ...Object.entries(AC).map(([k, v]) => [[v, 6], [list.filter(i => i.act === k).length, 2]]),
+    [["الإجمالي", 6], [list.length, 2]],
+    [],
+    [["أبرز الصعوبات", 5], ["التكرار", 5]],
+    ...tally("d1").map(([k, v]) => [[k, 2], [v, 2]])
+  ];
+
+  const W = [1, 2].map(i => `<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("");
+  const RT = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const RN = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';
+
+  const F = [
+    ["[Content_Types].xml", `${HD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${W}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ["_rels/.rels", `${HD}<Relationships ${RN}><Relationship Id="rId1" Type="${RT}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `${HD}<workbook ${NS} xmlns:r="${RT}"><sheets><sheet name="ملخص" sheetId="1" r:id="rId1"/><sheet name="المقابلات" sheetId="2" r:id="rId2"/></sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `${HD}<Relationships ${RN}><Relationship Id="rId1" Type="${RT}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RT}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${RT}/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", STY],
+    ["xl/worksheets/sheet1.xml", sheet(S, [34, 18])],
+    ["xl/worksheets/sheet2.xml", sheet(R, [7, 13, 14, 20, 18, ...QF.map(() => 30)], 1)]
+  ];
+
+  const a = document.createElement("a");
+  const url = URL.createObjectURL(new Blob(zip(F), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+  a.href = url;
+  a.download = "interviews.xlsx";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notify("تم تصدير ملف Excel المنسّق (interviews.xlsx) بنجاح");
+}
+
+document.addEventListener("click", e => {
+  if (e.target && e.target.id === "ex") mkx();
+});
+
+// =========================================================================
+// 7. التهيئة والتشغيل التلقائي مع استرجاع النسخة الاحتياطية عند الحاجة
+// =========================================================================
+let bk = [];
+try { bk = JSON.parse(localStorage.getItem("fs_bk") || "[]"); } catch (e) {}
+
+idb().then(async () => {
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  const q = st("readonly").count();
+  await new Promise(r => { q.onsuccess = r; q.onerror = r; });
+  if (!q.result && bk.length) {
+    for (const i of bk) await wr(s => s.put(i));
+  }
+  await load();
+  go("dash");
+}).catch(() => {
+  list = bk;
+  go("dash");
+});
+</script>
+</body>
+</html>
